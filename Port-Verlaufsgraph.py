@@ -9,7 +9,7 @@ def get_ultra_detailed_ports():
     for conn in psutil.net_connections(kind="inet4"):
         # Wir filtern nach echten Verbindungen ins Internet oder lauschenden Ports
         if conn.status in ["ESTABLISHED", "LISTEN", "TIME_WAIT"]:
-            # Lokale Daten
+            # Locale Daten
             l_ip, l_port = conn.laddr
             # Remote Daten (kann bei LISTEN leer sein)
             r_ip, r_port = (
@@ -47,7 +47,7 @@ def plot_port_matrix():
         return
 
     # Wir filtern Verbindungen heraus, die keinen Remote-Port haben (Status LISTEN)
-    # um das Diagramm auf echte Internet-Interaktionen zu fokussieren.
+    # um das Diagram auf echte Internet-Interaktionen zu fokussieren.
     active_conns = [d for d in data if d["remote_port"] != 0]
 
     local_ports = [d["local_port"] for d in active_conns]
@@ -66,7 +66,7 @@ def plot_port_matrix():
         edgecolors="black",
     )
 
-    # Jeden Punkt im Diagramm mit dem Programmnamen beschriften
+    # Jeden Punkt im Diagram mit dem Programmnamen beschriften
     for i, label in enumerate(labels):
         ax.annotate(
             label,
@@ -83,7 +83,7 @@ def plot_port_matrix():
     ax.set_xlabel("Ziel-Port auf dem Server im Internet (Remote Port)")
     ax.set_ylabel("Ausgangs-Port auf deinem Laptop (Local Port)")
     ax.set_title(
-        "Detaillierte Windows Port-Interaktions-Matrix",
+        "Detaillierte Windows Port-Interactions-Matrix",
         fontsize=14,
         fontweight="bold",
     )
